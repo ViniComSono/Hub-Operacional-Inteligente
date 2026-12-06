@@ -11,8 +11,8 @@
 	<groupId>com.Project</groupId>
 	<artifactId>Hub-Operacional-Inteligente</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<packaging>war</packaging>
-	<name/>
+	<packaging>jar</packaging>
+	<name>Hub-Operacional-Inteligente</name>
 	<description/>
 	<url/>
 	<licenses>
