@@ -60,6 +60,18 @@ public class Task {
     @Column(name = "updated_at", nullable = false)
     private LocalDate updatedAt;
 
+    private Task desativeTask(Task task){
+        if(task.getIsActive() == true){
+            task.setIsActive(false);
+            task.setStatus(TaskStatus.CANCELLED);
+
+            task.getSubTasks().stream().forEach(subTask -> {
+                subTask.setIsActive(false);
+                subTask.setStatus(TaskStatus.CANCELLED);
+            });
+        }
+        return task;
+    }
 
     private Task addSubTask(Task task, SubTask subTask){
         task.getSubTasks().add(subTask);
@@ -69,5 +81,36 @@ public class Task {
     private Task removeSubTask(Task task, SubTask subTask){
         task.getSubTasks().remove(subTask);
         return task;
+    }
+
+    private void validatePriority(Task task) {
+        if (task.getPriority() == null)
+            throw new IllegalArgumentException("Priority cannot be null");
+    }
+
+    private void validateStatus(Task task) {
+        if(task.isActive == true) {
+            if(task.getDueDate().isAfter(LocalDate.now()))
+                task.setStatus(TaskStatus.PENDING);
+            else
+                task.setStatus(TaskStatus.IN_PROGRESS);
+        }else
+            task.setStatus(TaskStatus.CANCELLED);
+    }
+
+    private int subTaskCount(Task taks){
+        return taks.getSubTasks().size();
+    }
+
+    private int completedSubTaskCount(Task task){
+        return (int) task.getSubTasks().stream().filter(subTask -> subTask.getStatus() == TaskStatus.COMPLETED).count();
+    }
+
+    private int pendingSubTaskCount(Task task){
+        return (int) task.getSubTasks().stream().filter(subTask -> subTask.getStatus() == TaskStatus.PENDING).count();
+    }
+
+    private int inProgressSubTaskCount(Task task){
+        return (int) task.getSubTasks().stream().filter(subTask -> subTask.getStatus() == TaskStatus.IN_PROGRESS).count();
     }
 }
