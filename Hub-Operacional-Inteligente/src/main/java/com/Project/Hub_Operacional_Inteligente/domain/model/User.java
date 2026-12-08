@@ -1,4 +1,5 @@
 package com.Project.Hub_Operacional_Inteligente.domain.model;
+import com.Project.Hub_Operacional_Inteligente.domain.enums.TaskStatus;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import lombok.*;
@@ -57,5 +58,25 @@ public class User {
     private User removeTask(User user, Task task){
         user.getTasks().remove(task);
         return user;
+    }
+
+    private int countActiveTasks(User user){
+        return (int) user.tasks.stream().filter((tasks) -> tasks.getIsActive() == true).count();
+    }
+
+    private int countInactiveTasks(User user){
+        return (int) user.tasks.stream().filter((tasks) -> tasks.getIsActive() == false).count();
+    }
+
+    private int countPendingTasks(User user){
+        return (int) user.tasks.stream().filter((tasks) -> tasks.getStatus() == TaskStatus.PENDING).count();
+    }
+
+    private int countInProgressTasks(User user){
+        return (int) user.tasks.stream().filter((tasks) -> tasks.getStatus() == TaskStatus.IN_PROGRESS).count();
+    }
+
+    private int countCompletedTasks(User user){
+        return (int) user.tasks.stream().filter((tasks) -> tasks.getStatus() == TaskStatus.COMPLETED).count();
     }
 }

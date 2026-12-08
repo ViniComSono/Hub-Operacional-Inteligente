@@ -56,4 +56,26 @@ public class SubTask {
     @Column(name = "updated_at", nullable = false)
     private LocalDate updatedAt;
 
+
+    private void validatePriority(SubTask subTask) {
+        if (subTask.getPriority() == null)
+            throw new IllegalArgumentException("Priority cannot be null");
+    }
+
+    private void validateStatus(SubTask subTask) {
+        if(subTask.isActive == true) {
+            if(subTask.getDueDate().isAfter(LocalDate.now()))
+                subTask.setStatus(TaskStatus.PENDING);
+            else
+                subTask.setStatus(TaskStatus.IN_PROGRESS);
+        }else
+            subTask.setStatus(TaskStatus.CANCELLED);
+    }
+
+    private void validateTask(SubTask subTask) {
+        if(subTask.getTask() == null)
+            throw new IllegalArgumentException("SubTask must be associated with a Task");
+        else if(subTask.getTask().getStatus() == TaskStatus.CANCELLED)
+            subTask.setStatus(TaskStatus.CANCELLED);
+    }
 }
