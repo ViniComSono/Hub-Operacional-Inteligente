@@ -32,7 +32,7 @@ public class SubTask {
     private String description;
 
     @ManyToOne
-    @JoinColumn(name = "task_id", nullable = false)
+    @JoinColumn(nullable = false)
     private Task task;
 
     @Column(name = "due_date", nullable = false)

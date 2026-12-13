@@ -12,5 +12,5 @@ public class MessageException {
     String message;
     String path;
     Instant instant;
-    List<FildException> filds;
+    List<FieldException> fields;
 }
