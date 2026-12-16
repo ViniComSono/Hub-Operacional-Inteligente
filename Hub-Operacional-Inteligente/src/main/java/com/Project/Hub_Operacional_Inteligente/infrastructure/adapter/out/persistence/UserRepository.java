@@ -23,4 +23,8 @@ public interface UserRepository extends JpaRepository<User, UUID> {
 
     List<User> findByCreatedAt(LocalDate createdAt);
     List<User> findByUpdatedAt(LocalDate updatedAt);
+
+    Boolean existsByUserName(String userName);
+    Boolean existsByEmail(String email);
+    Boolean existsByCellPhone(String name);
 }

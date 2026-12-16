@@ -2,6 +2,7 @@ package com.Project.Hub_Operacional_Inteligente.domain.model;
 import com.Project.Hub_Operacional_Inteligente.domain.enums.TaskStatus;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Size;
 import lombok.*;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
