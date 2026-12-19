@@ -1,7 +1,7 @@
 package com.Project.Hub_Operacional_Inteligente.domain.model;
 
+import com.Project.Hub_Operacional_Inteligente.domain.enums.SubTaskStatus;
 import com.Project.Hub_Operacional_Inteligente.domain.enums.TaskPriority;
-import com.Project.Hub_Operacional_Inteligente.domain.enums.TaskStatus;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Size;
 import lombok.*;
@@ -43,7 +43,7 @@ public class SubTask {
 
     @Column(name = "status", nullable = false)
     @Enumerated(EnumType.STRING)
-    private TaskStatus status;
+    private SubTaskStatus status;
 
     @Column(name = "is_active", nullable = false)
     private Boolean isActive;
@@ -55,27 +55,4 @@ public class SubTask {
     @LastModifiedDate
     @Column(name = "updated_at", nullable = false)
     private LocalDate updatedAt;
-
-
-    private void validatePriority(SubTask subTask) {
-        if (subTask.getPriority() == null)
-            throw new IllegalArgumentException("Priority cannot be null");
-    }
-
-    private void validateStatus(SubTask subTask) {
-        if(subTask.isActive == true) {
-            if(subTask.getDueDate().isAfter(LocalDate.now()))
-                subTask.setStatus(TaskStatus.PENDING);
-            else
-                subTask.setStatus(TaskStatus.IN_PROGRESS);
-        }else
-            subTask.setStatus(TaskStatus.CANCELLED);
-    }
-
-    private void validateTask(SubTask subTask) {
-        if(subTask.getTask() == null)
-            throw new IllegalArgumentException("SubTask must be associated with a Task");
-        else if(subTask.getTask().getStatus() == TaskStatus.CANCELLED)
-            subTask.setStatus(TaskStatus.CANCELLED);
-    }
 }

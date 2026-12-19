@@ -5,6 +5,7 @@ import com.Project.Hub_Operacional_Inteligente.infrastructure.adapter.in.dto.req
 import com.Project.Hub_Operacional_Inteligente.infrastructure.adapter.in.dto.response.SubTaskResponse;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import java.util.List;
 
 @Mapper(componentModel = "spring")
 public interface SubTaskWebMapper {
@@ -17,4 +18,7 @@ public interface SubTaskWebMapper {
 
     @Mapping(source = "task.taskId", target = "taskId")
     SubTaskResponse toResponse(SubTask subTask);
+
+    @Mapping(source = "task.taskId", target = "taskId")
+    List<SubTaskResponse> toResponseList(List<SubTask> subTasks);
 }
