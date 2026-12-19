@@ -5,7 +5,6 @@ import com.Project.Hub_Operacional_Inteligente.domain.model.Task;
 import com.Project.Hub_Operacional_Inteligente.infrastructure.adapter.in.dto.request.TaskCreateRequest;
 import com.Project.Hub_Operacional_Inteligente.infrastructure.adapter.in.dto.response.TaskResponse;
 import com.Project.Hub_Operacional_Inteligente.infrastructure.adapter.in.dto.response.TaskSummaryResponse;
-import org.mapstruct.BeanMapping;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.Named;
@@ -37,5 +36,13 @@ public interface TaskWebMapper {
     TaskResponse toResponse(Task task);
 
     @Mapping(source = "user.userId", target = "userId")
+    @Mapping(source = "subTasks", target = "subTaskIds", qualifiedByName = "convertSubTaskEntityToId")
+    List<TaskResponse> toResponseList(List<Task> task);
+
+
+    @Mapping(source = "user.userId", target = "userId")
     TaskSummaryResponse toResponseSummary(Task task);
+
+    @Mapping(source = "user.userId", target = "userId")
+    List<TaskSummaryResponse> toResponseListSummary(List<Task> task);
 }

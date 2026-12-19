@@ -1,5 +1,6 @@
 package com.Project.Hub_Operacional_Inteligente.infrastructure.adapter.in.dto.response;
 
+import com.Project.Hub_Operacional_Inteligente.domain.enums.SubTaskStatus;
 import com.Project.Hub_Operacional_Inteligente.domain.enums.TaskPriority;
 import com.Project.Hub_Operacional_Inteligente.domain.enums.TaskStatus;
 import lombok.Setter;
@@ -15,7 +16,7 @@ public class SubTaskResponse {
     private UUID taskId;
     private LocalDate dueDate;
     private TaskPriority priority;
-    private TaskStatus status;
+    private SubTaskStatus status;
     private Boolean isActive;
     private LocalDate createdAt;
     private LocalDate updatedAt;

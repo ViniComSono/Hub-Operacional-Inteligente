@@ -19,7 +19,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(ResponseStatusException.class)
     public ResponseEntity<MessageException> handlerFieldValidatorException(ResponseStatusException ex, HttpServletRequest request){
          HttpStatus httpStatus = HttpStatus.resolve(ex.getStatusCode().value());
-         String message = ex.getReason() != null ? ex.getReason() : "Requisição inválida.";
+         String message = ex.getReason() != null ? ex.getReason() : "Invalid request.";
          ResponseEntity.BodyBuilder bodyBuilder =
                  (httpStatus != null) ? ResponseEntity.status(httpStatus) : ResponseEntity.status(ex.getStatusCode().value());
 
@@ -45,7 +45,7 @@ public class GlobalExceptionHandler {
 
         return ResponseEntity.status(status).body(MessageException.builder()
                 .status(status)
-                .message("Campos inválidos na requisição.")
+                .message("Invalid fields in the request.")
                 .path(request.getRequestURI())
                 .instant(Instant.now())
                 .fields(fields)
@@ -57,8 +57,8 @@ public class GlobalExceptionHandler {
         HttpStatus status = HttpStatus.INTERNAL_SERVER_ERROR;
         return ResponseEntity.status(status).body(MessageException.builder()
                 .status(status)
-                .message("Ocorreu um erro interno inesperado.")
-                .path(request.getContextPath())
+                .message("An unexpected internal error occurred.")
+                .path(request.getRequestURI())
                 .instant(Instant.now())
                 .build());
     }
@@ -68,7 +68,7 @@ public class GlobalExceptionHandler {
         HttpStatus status = HttpStatus.BAD_REQUEST;
         return ResponseEntity.status(status).body(MessageException.builder()
                 .status(status)
-                .message("Corpo da requisição inválido ou com tipo/valor incompatível (verifique JSON, enums e datas).")
+                .message("Invalid request body or incompatible type/value (check JSON, enums and dates).")
                 .path(request.getRequestURI())
                 .instant(Instant.now())
                 .build());
@@ -79,8 +79,8 @@ public class GlobalExceptionHandler {
         HttpStatus status = HttpStatus.CONFLICT;
         return ResponseEntity.status(status).body(MessageException.builder()
                 .status(status)
-                .message("Conflito de dados ou violação de integridade no banco.")
-                .path(request.getContextPath())
+                .message("Data conflict or database integrity violation.")
+                .path(request.getRequestURI())
                 .instant(Instant.now())
                 .build());
     }
@@ -90,9 +90,9 @@ public class GlobalExceptionHandler {
         HttpStatus status = HttpStatus.BAD_REQUEST;
         String argumentName = ex.getName();
         Object refusedValue = ex.getValue();
-        String exceptedType = ex.getRequiredType() != null ? ex.getRequiredType().getSimpleName() : "(Tipo não identificado pelo sistema)";
+        String exceptedType = ex.getRequiredType() != null ? ex.getRequiredType().getSimpleName() : "(Type not identified by the system)";
 
-        String message = String.format("O parâmetro '%s' recebeu  o valor '%s', mas era esperado um valor do tipo '%s'",  argumentName, refusedValue, exceptedType);
+        String message = String.format("The parameter '%s' received the value '%s', but a value of type '%s' was expected", argumentName, refusedValue, exceptedType);
 
         return ResponseEntity.status(status).body(MessageException.builder()
                 .status(status)

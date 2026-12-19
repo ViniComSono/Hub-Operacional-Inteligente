@@ -1,5 +1,4 @@
 package com.Project.Hub_Operacional_Inteligente.infrastructure.adapter.in.dto.response;
-
 import lombok.Getter;
 import java.time.LocalDate;
 import java.util.UUID;

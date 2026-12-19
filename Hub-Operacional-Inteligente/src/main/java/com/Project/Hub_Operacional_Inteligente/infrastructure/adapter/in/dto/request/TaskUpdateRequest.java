@@ -1,7 +1,8 @@
 package com.Project.Hub_Operacional_Inteligente.infrastructure.adapter.in.dto.request;
 
 import com.Project.Hub_Operacional_Inteligente.domain.enums.TaskPriority;
-import com.Project.Hub_Operacional_Inteligente.domain.enums.TaskStatus;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import java.time.LocalDate;
@@ -9,14 +10,16 @@ import java.util.UUID;
 
 @Getter
 public class TaskUpdateRequest {
+    @NotNull
     private UUID taskId;
+    @NotBlank
     private String taskName;
     @Size(max = 500, message = "Description cannot exceed 500 characters")
     private String description;
+    @NotNull
     private LocalDate dueDate;
-    private TaskStatus status;
     private TaskPriority priority;
+    @NotNull
     private Boolean isActive;
-
     private UUID userId;
 }
